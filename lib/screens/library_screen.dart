@@ -7,6 +7,7 @@ import '../providers/comic_provider.dart';
 // import 'package:flutter_isolate/flutter_isolate.dart';
 // import '../isolate/scan_task.dart';
 import 'package:flutter/foundation.dart'; // compute 在这里
+import 'reader_screen.dart';
 
 // import 'dart:isolate';
 ComicBook scanFolder(String folderPath) =>
@@ -93,9 +94,10 @@ class LibraryScreenState extends State<LibraryScreen> {
   Widget _comicCard(ComicBook c) {
     return Card(
       child: InkWell(
-        onTap: () {
-          /* 后续跳阅读器 */
-        },
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => ReaderScreen(comic: c)),
+        ),
         child: Column(
           children: [
             Expanded(
