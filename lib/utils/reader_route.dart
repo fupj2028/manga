@@ -18,7 +18,7 @@ class ReaderRoute<T> extends MaterialPageRoute<T> {
       }
       // 退出时：等动画 **完全结束** 再恢复状态栏
       if (status == AnimationStatus.completed) {
-        SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+        // SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
       }
     });
     return FadeTransition(opacity: animation, child: child);

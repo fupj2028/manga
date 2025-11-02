@@ -38,12 +38,13 @@ class LibraryScreenState extends State<LibraryScreen> {
     final comics = provider.search(_controller.text);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('本地漫画'),
-        actions: [
-          IconButton(icon: const Icon(Icons.refresh), onPressed: provider.scan),
-        ],
-      ),
+      // appBar: AppBar(
+      //   title: const Text('本地漫画'),
+      //   actions: [
+      //     IconButton(icon: const Icon(Icons.refresh), onPressed: provider.scan),
+      //   ],
+      // ),
+      backgroundColor: Colors.white,
       body: Column(
         children: [
           // 搜索条
@@ -97,6 +98,7 @@ class LibraryScreenState extends State<LibraryScreen> {
         onTap: () => Navigator.push(
           context,
           MaterialPageRoute(builder: (_) => ReaderScreen(comic: c)),
+          // ReaderRoute(builder: (_) => ReaderScreen(comic: c),),
         ),
         child: Column(
           children: [

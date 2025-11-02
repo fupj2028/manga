@@ -215,6 +215,15 @@ class ReaderScreenState extends State<ReaderScreen> {
     );
   }
 
+  void showBottomBarOverlay(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true, // 官方「从下方划出」
+    backgroundColor: Colors.transparent, // 官方「透明背景」
+    builder: (_) => _buildBottomControls(widget.comic.chapters[_currentChapter].pagePaths), // 你原来的底部栏
+  );
+}
+
   /* -------------------- 底部进度条 -------------------- */
   Widget _buildBottomControls(List<String> allPages) {
     return Column(
