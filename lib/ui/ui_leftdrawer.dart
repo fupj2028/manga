@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:manga/providers/comic_provider.dart';
-import 'package:manga/screens/setting_screen.dart';
+import 'package:manga/providers/provider_comic_scanning.dart';
+import 'package:manga/setting/ui_setting_screen.dart';
 
 class AppDrawer extends StatelessWidget {
   final void Function(int) onDestinationSelected;
@@ -24,15 +24,7 @@ class AppDrawer extends StatelessWidget {
       children: [
         Padding(padding: const EdgeInsets.fromLTRB(0, 0, 0, 20), child: _buildHeader(context)),
         const NavigationDrawerDestination(icon: Icon(Icons.home), label: Text('首页')),
-        const NavigationDrawerDestination(icon: Icon(Icons.home), label: Text('设置')),
-    //     ListTile(
-    //   leading: const Icon(Icons.settings),
-    //   title: const Text('设置'),
-    //   onTap: () {
-    //     Navigator.pop(context); // 关闭抽屉
-    //     showSettingsOverlay(context); // 直接调用你的函数
-    //   },
-    // ),
+        const NavigationDrawerDestination(icon: Icon(Icons.settings), label: Text('设置')),
         const NavigationDrawerDestination(icon: Icon(Icons.info), label: Text('关于')),
       ],
     );

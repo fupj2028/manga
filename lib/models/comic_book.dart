@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:path/path.dart' as p;
+import 'dart:convert';
 
 class ComicBook {
   final String id;
@@ -85,6 +86,32 @@ class ComicBook {
     return ['.jpg', '.jpeg', '.png', '.webp', '.bmp'].contains(ext);
   }
 
+    /* 转换为 Map */
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'title': title,
+      'coverPath': coverPath,
+      'rootPath': rootPath,
+      'chapters': jsonEncode(chapters.map((c) => c.toMap()).toList()),
+      'addedDate': addedDate.toIso8601String(),
+    };
+  }
+
+    /* 从 Map 还原 */
+  factory ComicBook.fromMap(Map<String, dynamic> map) {
+    return ComicBook(
+      id: map['id'],
+      title: map['title'],
+      coverPath: map['coverPath'],
+      rootPath: map['rootPath'],
+      chapters: (jsonDecode(map['chapters']) as List)
+        .map((e) => Chapter.fromMap(e as Map<String, dynamic>))
+        .toList(),
+      addedDate: DateTime.parse(map['addedDate']),
+    );
+  }
+
 }
 
 
@@ -102,5 +129,23 @@ class Chapter {
   });
 
   int get pageCount => pagePaths.length;
+
+    /* 转换为 Map */
+  Map<String, dynamic> toMap() {
+    return {
+      'title': title,
+      'dirPath': dirPath,
+      'pagePaths': pagePaths,
+    };
+  }
+
+    /* 从 Map 还原 */
+  factory Chapter.fromMap(Map<String, dynamic> map) {
+    return Chapter(
+      title: map['title'],
+      dirPath: map['dirPath'],
+      pagePaths: List<String>.from(map['pagePaths']),
+    );
+  }
 
 }

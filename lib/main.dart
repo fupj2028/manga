@@ -1,29 +1,37 @@
 import 'package:flutter/material.dart';
-import 'package:manga/models/reader_config.dart';
 import 'package:provider/provider.dart';
-import 'providers/comic_provider.dart';
-import 'screens/library_screen.dart';
-import 'widget/drawer.dart';
+import 'providers/provider_comic_scanning.dart';
+import 'ui/ui_library_screen.dart';
+import 'ui/ui_leftdrawer.dart';
 import 'package:flutter/services.dart';
+import 'package:manga/providers/provider_reader_config.dart';
+import 'package:manga/services/comic_database_service.dart';  
 
-void main() => runApp(MyApp());
+void main() async{
+      WidgetsFlutterBinding.ensureInitialized();
+      final dbService = ComicDatabaseService();
+      await dbService.init();
+      final readerConfig = await ReaderConfig.load();
+      runApp( 
+        MultiProvider(
+          providers: [
+              ChangeNotifierProvider(create: (_) => ComicProvider(dbService)),
+              ChangeNotifierProvider(create: (_) => readerConfig), 
+              ],
+          child:MyApp(),
+    ));
+  }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => ComicProvider()),
-        ChangeNotifierProvider(create: (_) => ReaderConfig()),
-      ],
-      child: MaterialApp(
+      return MaterialApp(
         title: '本地漫画',
         home: MainScreen(),
         debugShowCheckedModeBanner: false,
-      ),
-    );
+      );
   }
 }
 
@@ -51,7 +59,7 @@ class MainScreenState extends State<MainScreen> {
   void initState() {
     super.initState();
         SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-    systemNavigationBarColor: Colors.white, // 设置导航栏颜色
+    systemNavigationBarColor: Colors.transparent, // 设置导航栏颜色
   ));
   }
 
